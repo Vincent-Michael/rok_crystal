@@ -1,0 +1,1 @@
+29 existing original game icon PNGs reused by exact asset key from Vincent-Michael/rok_crystal3's original-game icon bundle. Shared artwork only, not research data. All artwork belongs to Lilith Games. Missing: img_icon_Research72, img_icon_Research76, img_icon_Research78, img_icon_Research75, img_icon_Research80, img_icon_Research74, img_icon_Research79, img_icon_Research71.

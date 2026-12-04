@@ -1,3 +1,4 @@
+import originalIcons from './legacy-icons.mjs';
 import {byId,lvl,isReady,validateState,plan,planOrdered,totals,sum} from './model.mjs';
 const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('en-US'),f=n=>nf.format(n),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),dur=s=>{const m=Math.ceil(s/60);return Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h '+m%60+'m';};
 const store='rok-crystal-legacy-v1';let db,techs,map,schema='234',base={},targets={},result={state:{},order:[]},selected,view='tree',history=[],future=[];
@@ -48,7 +49,7 @@ function renderTree(){
  }
  root.innerHTML='<svg class="wire" width="'+(18*205+15)+'" height="430" aria-hidden="true">'+edges+'</svg>'+techs.map((t,i)=>{
   const [x,y]=nodePos(i),n=lvl(result.state,t.id),b=lvl(base,t.id),max=t.levels.length,ready=n<max&&isReady(t.levels[n],result.state,center());
-  return '<div class="node '+(n?'active ':'')+(n===max?'complete ':'')+(!n&&!ready?'locked ':'')+(selected===t.id?'selected ':'')+(q&&!t.name.toLowerCase().includes(q)?'dim':'')+'" data-id="'+t.id+'" style="left:'+x+'px;top:'+y+'px"><span class="symbol" aria-hidden="true">'+icons[i]+'</span><button class="name" data-jump="'+t.id+'">'+esc(t.name)+'</button><div class="level"><button data-dec="'+t.id+'" '+(n<=b?'disabled':'')+' aria-label="Decrease '+esc(t.name)+'">−</button><span>'+b+' → '+n+'/'+max+'</span><button data-inc="'+t.id+'" '+(n===max||(!ready&&!$('autopreq').checked)?'disabled':'')+' aria-label="Increase '+esc(t.name)+'">+</button></div></div>';
+  return '<div class="node '+(n?'active ':'')+(n===max?'complete ':'')+(!n&&!ready?'locked ':'')+(selected===t.id?'selected ':'')+(q&&!t.name.toLowerCase().includes(q)?'dim':'')+'" data-id="'+t.id+'" style="left:'+x+'px;top:'+y+'px"><span class="symbol" aria-hidden="true">'+(originalIcons[t.icon]?'<img alt="" src="'+originalIcons[t.icon]+'">':icons[i])+'</span><button class="name" data-jump="'+t.id+'">'+esc(t.name)+'</button><div class="level"><button data-dec="'+t.id+'" '+(n<=b?'disabled':'')+' aria-label="Decrease '+esc(t.name)+'">−</button><span>'+b+' → '+n+'/'+max+'</span><button data-inc="'+t.id+'" '+(n===max||(!ready&&!$('autopreq').checked)?'disabled':'')+' aria-label="Increase '+esc(t.name)+'">+</button></div></div>';
  }).join('');
 }
 function renderTable(tot){

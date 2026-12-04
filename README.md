@@ -10,7 +10,7 @@ Current / previous 51-technology tree, **not schema 300**. Vanilla HTML/CSS/JS, 
 - Schema 234: 51 technologies, 407 levels, 136,910,000 raw crystals, 500,000 coins.
 - Both match the visible tree. 234 has two Expert buffs and is selected as a provisional default. The current KvK's active schema cannot be proven from tree screenshots alone.
 - Per-level original costs, base seconds, Research Center level, buff codes/values and prerequisites are included. DependRelation 0/1 is interpreted as AND/OR. OR branches choose the least raw incremental cost among individually feasible alternatives, not a global optimum.
-- Reduced costs estimate additive Center and Cutting Corners discounts, rounded to the nearest crystal. Center discount is editable (default 5%); research speed defaults to 98%. These are assumptions, not verified live-game calculations. Building costs, alliance helps, localized detailed buff descriptions and original colored icon assets are not included in v1.0.0. Icons in the initial interface are symbolic placeholders.
+- Reduced costs estimate additive Center and Cutting Corners discounts, rounded to the nearest crystal. Center discount is editable (default 5%); research speed defaults to 98%. These are assumptions, not verified live-game calculations. Building costs, alliance helps, localized detailed buff descriptions are not included in v1.0.0. 29 original shared game icons were reused by exact asset key from the existing project; the 8 unmatched legacy icons have symbolic placeholders. No schema 300 research data was imported.
 - Research guide shows a prerequisite-valid sequence, prioritizing economy targets when requested. All data is static; no game login required.
 
 ## Run locally
