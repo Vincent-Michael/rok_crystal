@@ -1,1 +1,1 @@
-{"name":"rok-crystal234","private":true,"version":"2.0.10","scripts":{"test":"node tests/reference.test.cjs"}}
+{"name":"rok-crystal234","private":true,"version":"2.0.11","scripts":{"test":"node tests/reference.test.cjs"}}
