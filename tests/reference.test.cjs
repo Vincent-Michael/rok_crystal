@@ -1,4 +1,9 @@
 const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");const h=fs.readFileSync("site/index.html","utf8");
+const releaseVersion=JSON.parse(fs.readFileSync("package.json","utf8")).version;
+const headerVersion=h.match(/<small>SCHEMA 234 · v([^<]+?) · Patch 1\.1\.14<\/small>/);
+assert(headerVersion,"Visible Schema 234 release label missing");
+assert.equal(headerVersion[1],releaseVersion,"Visible simulator version must match package.json");
+assert(fs.readFileSync("README.md","utf8").includes("Version "+releaseVersion+" ·"),"README version must match package.json");
 const T=JSON.parse(h.match(/<script type="application\/json" id="dataset">([\s\S]*?)<\/script>/)[1]);const original=JSON.parse(fs.readFileSync("site/data/legacy-crystal.json","utf8"));
 assert.deepEqual(Object.keys(original.schemas),["234"]);assert.equal(T.length,51);assert.equal(T.flatMap(t=>t.rows).length,407);assert.equal(T.flatMap(t=>t.rows).reduce((s,r)=>s+r.cost,0),136910000);assert.equal(T.flatMap(t=>t.rows).reduce((s,r)=>s+r.coin,0),500000);
 for(const t of T){const old=original.schemas["234"].find(x=>x.id===t.id);assert(old);assert.equal(t.rows.length,old.levels.length);t.rows.forEach((r,i)=>{const o=old.levels[i];assert.deepEqual([r.level,r.cost,r.seconds,r.coin,r.center,r.relation,r.pr],[o.l,o.c,o.seconds,o.k,o.center,o.or?1:0,o.req]);assert.deepEqual([[r.buffType,r.buff,r.judge],[r.buffType2,r.buff2,r.judge2]].filter(x=>x[0]),o.buff);});}
