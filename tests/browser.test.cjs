@@ -5,7 +5,9 @@ const { chromium }=require("playwright");const assert=require("node:assert/stric
   if(!["crystal","speed","coin"].every(k=>all.resources[k]?.naturalWidth>0))throw Error("Missing guide resource image");
   if(await loadGuideImage("https://example.invalid/icon.png")!==null)throw Error("Remote guide image accepted");
   const data=guideVisualData();if(!data||!data.rows.length)throw Error("No guide steps to export");
-  if(data.metrics[0][0]!=="RAW CRYSTALS")throw Error("Guide raw crystal KPI label mismatch");
+  if(data.metrics[0][0]!=="Base Crystals"||data.metrics[1][0]!=="Reduced Crystals")throw Error("Guide crystal KPI labels mismatch");
+  if(!drawGuideCanvas.toString().includes('"Base Crystals","Reduced Crystals"'))throw Error("Guide visual column labels mismatch");
+  if(!document.getElementById("guideCSV").onclick.toString().includes('"Base Crystals","Reduced Crystals"'))throw Error("Guide CSV headers mismatch");
   const headers=[...document.querySelectorAll("#guidePanel .guide-table thead th")].map(e=>e.textContent);
   if(headers[3]!=="Base Crystals"||headers[4]!=="Reduced Crystals")throw Error("Research guide table labels mismatch");
   const guideLabels=[...document.querySelectorAll("#guideTotals .guide-kpi-label")].map(e=>e.textContent);
