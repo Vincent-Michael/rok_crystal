@@ -5,6 +5,7 @@ const { chromium }=require("playwright");const assert=require("node:assert/stric
   if(!["crystal","speed","coin"].every(k=>all.resources[k]?.naturalWidth>0))throw Error("Missing guide resource image");
   if(await loadGuideImage("https://example.invalid/icon.png")!==null)throw Error("Remote guide image accepted");
   const data=guideVisualData();if(!data||!data.rows.length)throw Error("No guide steps to export");
+  if(data.metrics[0][0]!=="RAW CRYSTALS")throw Error("Guide raw crystal KPI label mismatch");
   const art=await loadGuideArtwork(data);
   const measure=document.createElement("canvas").getContext("2d"),layout=guideLayout(measure,data);
   const range=guidePageRanges(data.rows.length,layout.tableY)[0];
