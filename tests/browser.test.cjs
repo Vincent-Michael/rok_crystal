@@ -10,7 +10,12 @@ const { chromium }=require("playwright");const assert=require("node:assert/stric
   const range=guidePageRanges(data.rows.length,layout.tableY)[0];
   const canvas=drawGuideCanvas(data,layout,range.from,range.to,GUIDE_PDF_H,range.page,range.pages,art);
   const fallback=drawGuideCanvas(data,layout,range.from,range.to,GUIDE_PDF_H,range.page,range.pages,{tech:{},resources:art.resources});
-  const region=c=>c.getContext("2d").getImageData(GUIDE_MARGIN+65,layout.tableY+43,28,28).data;
+  const region=c=>c.getContext("2d").getImageData(guideColumns()[1]+8,layout.tableY+GUIDE_HEAD_H+(GUIDE_ROW_H-GUIDE_ICON_SIZE)/2,GUIDE_ICON_SIZE,GUIDE_ICON_SIZE).data;
+  if(GUIDE_ICON_SIZE<40||GUIDE_ROW_H<54)throw Error("Guide readability regression");
+  for(const testData of [data,{...data,title:"Long guide title ".repeat(8),baseline:"Starting research: "+T.map(t=>t.name+" Lv. 1").join(", ")}]){
+    const testLayout=guideLayout(measure,testData),ranges=guidePageRanges(407,testLayout.tableY);
+    if(ranges[0].from!==0||ranges.at(-1).to!==407||ranges.some((r,i)=>r.to<=r.from||(i&&r.from!==ranges[i-1].to)||testLayout.tableY+GUIDE_HEAD_H+(r.to-r.from)*GUIDE_ROW_H>GUIDE_PDF_H-90))throw Error("Guide pagination regression");
+  }
   const actual=region(canvas),without=region(fallback);
   if(!actual.some((v,i)=>v!==without[i]))throw Error("Exported technology icon is indistinguishable from fallback");
   for(const type of ["image/png","image/jpeg"]){const blob=await canvasGuideBlob(canvas,type,.96);if(blob.type!==type||blob.size===0)throw Error("Invalid "+type+" canvas output");}
