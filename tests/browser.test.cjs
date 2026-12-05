@@ -7,10 +7,10 @@ const { chromium }=require("playwright");const assert=require("node:assert/stric
   const data=guideVisualData();if(!data||!data.rows.length)throw Error("No guide steps to export");
   if(data.metrics[0][0]!=="RAW CRYSTALS")throw Error("Guide raw crystal KPI label mismatch");
   const headers=[...document.querySelectorAll("#guidePanel .guide-table thead th")].map(e=>e.textContent);
-  if(headers[3]!=="RAW CRYSTALS"||headers[4]!=="Reduced crystals")throw Error("Research guide table labels mismatch");
+  if(headers[3]!=="Base Crystals"||headers[4]!=="Reduced Crystals")throw Error("Research guide table labels mismatch");
   const guideLabels=[...document.querySelectorAll("#guideTotals .guide-kpi-label")].map(e=>e.textContent);
-  if(guideLabels[0]!=="RAW CRYSTALS"||guideLabels[1]!=="Reduced crystals")throw Error("Research guide total labels mismatch");
-  if(!document.getElementById("guideText").value.includes("**RAW CRYSTALS:**")||!document.getElementById("guideText").value.includes("**Reduced crystals:**"))throw Error("Guide preview labels mismatch");
+  if(guideLabels[0]!=="Base Crystals"||guideLabels[1]!=="Reduced Crystals")throw Error("Research guide total labels mismatch");
+  if(!document.getElementById("guideText").value.includes("**Base Crystals:**")||!document.getElementById("guideText").value.includes("**Reduced Crystals:**"))throw Error("Guide preview labels mismatch");
   const art=await loadGuideArtwork(data);
   const measure=document.createElement("canvas").getContext("2d"),layout=guideLayout(measure,data);
   const range=guidePageRanges(data.rows.length,layout.tableY)[0];
