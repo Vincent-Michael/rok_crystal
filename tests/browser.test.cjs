@@ -10,11 +10,14 @@ const { chromium }=require("playwright");const assert=require("node:assert/stric
   const range=guidePageRanges(data.rows.length,layout.tableY)[0];
   const canvas=drawGuideCanvas(data,layout,range.from,range.to,GUIDE_PDF_H,range.page,range.pages,art);
   const fallback=drawGuideCanvas(data,layout,range.from,range.to,GUIDE_PDF_H,range.page,range.pages,{tech:{},resources:art.resources});
-  const region=c=>c.getContext("2d").getImageData(guideColumns()[1]+8,layout.tableY+GUIDE_HEAD_H+(GUIDE_ROW_H-GUIDE_ICON_SIZE)/2,GUIDE_ICON_SIZE,GUIDE_ICON_SIZE).data;
-  if(GUIDE_ICON_SIZE<40||GUIDE_ROW_H<54)throw Error("Guide readability regression");
+  const region=c=>c.getContext("2d").getImageData(GUIDE_MARGIN+65,layout.tableY+GUIDE_HEADER_H+8,30,30).data;
+  if(GUIDE_ROW_H!==46||GUIDE_HEADER_H!==46)throw Error("Schema 300 guide geometry mismatch");
+  const table=document.querySelector("#guidePanel .guide-table table");
+  const cell=table.querySelector("tbody td");
+  if(getComputedStyle(table).fontSize!=="13px"||getComputedStyle(cell).paddingTop!=="8px")throw Error("Schema 300 guide table style mismatch");
   for(const testData of [data,{...data,title:"Long guide title ".repeat(8),baseline:"Starting research: "+T.map(t=>t.name+" Lv. 1").join(", ")}]){
     const testLayout=guideLayout(measure,testData),ranges=guidePageRanges(407,testLayout.tableY);
-    if(ranges[0].from!==0||ranges.at(-1).to!==407||ranges.some((r,i)=>r.to<=r.from||(i&&r.from!==ranges[i-1].to)||testLayout.tableY+GUIDE_HEAD_H+(r.to-r.from)*GUIDE_ROW_H>GUIDE_PDF_H-90))throw Error("Guide pagination regression");
+    if(ranges[0].from!==0||ranges.at(-1).to!==407||ranges.some((r,i)=>r.to<=r.from||(i&&r.from!==ranges[i-1].to)||testLayout.tableY+GUIDE_HEADER_H+(r.to-r.from)*GUIDE_ROW_H>GUIDE_PDF_H-90))throw Error("Guide pagination regression");
   }
   const actual=region(canvas),without=region(fallback);
   if(!actual.some((v,i)=>v!==without[i]))throw Error("Exported technology icon is indistinguishable from fallback");
