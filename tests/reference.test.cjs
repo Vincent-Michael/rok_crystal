@@ -1,4 +1,4 @@
-const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");const h=fs.readFileSync("site/index.html","utf8");
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");const h=fs.readFileSync("site/schema234.html","utf8");
 const releaseVersion=JSON.parse(fs.readFileSync("package.json","utf8")).version;
 const headerVersion=h.match(/<small>SCHEMA 234 · v([^<]+?) · Patch 1\.1\.14<\/small>/);
 assert(headerVersion,"Visible Schema 234 release label missing");
