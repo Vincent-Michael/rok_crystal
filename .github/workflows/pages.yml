@@ -21,6 +21,7 @@ jobs:
           node-version: '24'
       - run: node tests/reference.test.cjs
       - run: node tests/schema300.test.cjs
+      - run: node tests/schema400.test.cjs
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: |
