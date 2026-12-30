@@ -1,1 +1,1 @@
-{"name":"rok-crystal-unified","private":true,"version":"2.2.1","scripts":{"test":"node tests/reference.test.cjs"}}
+{"name":"rok-crystal-unified","private":true,"version":"2.2.2","scripts":{"test":"node tests/reference.test.cjs"}}
