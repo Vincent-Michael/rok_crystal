@@ -3,7 +3,7 @@ const { chromium }=require("playwright"),assert=require("node:assert/strict");
  const page=await browser.newPage({viewport:{width:1440,height:960}}),errors=[];
  page.on("pageerror",error=>errors.push(error.message));page.on("dialog",dialog=>dialog.accept());
  const root="http://127.0.0.1:8000/";
- async function expectSchema(s,n){await page.waitForSelector('.schema-selector [aria-current="page"]');assert.match(await page.locator('.schema-selector [aria-current="page"]').innerText(),new RegExp("Schema "+s));if(n){await page.waitForSelector(".research-node");assert.equal(await page.locator(".research-node,.awake[data-info]").count(),n)}}
+ async function expectSchema(s,n){await page.waitForSelector('.schema-selector [aria-current="page"]');assert.match(await page.locator('.schema-selector [aria-current="page"]').innerText(),new RegExp("Schema "+s));assert.equal(await page.locator("#dataQuality,.data-quality-panel").count(),0);if(n){await page.waitForSelector(".research-node");assert.equal(await page.locator(".research-node,.awake[data-info]").count(),n)}}
  await page.goto(root);await expectSchema("234",51);
  await page.locator("#maxAll").click();await page.waitForFunction(()=>document.querySelector("#progress").textContent.includes("407 / 407"));
  await page.getByRole("link",{name:"Schema 300",exact:true}).click();await expectSchema("300",45);

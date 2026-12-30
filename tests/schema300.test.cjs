@@ -219,5 +219,5 @@ assert.equal(ctx.selectedDetailBuff(by[1039],10),"−25%");
 assert.equal(ctx.detailBuffEffects(by[1013],15).map(e=>e.label).join("|"),"Damage to Karaku Warriors|Crystal Income");
 assert.equal(ctx.selectedDetailBuff(by[1033],1),"Unlocked");
 assert.equal(ctx.selectedDetailBuff(by[1033],0),"Locked");
-assert.ok(html.includes('id="dataQuality"')&&html.includes("13 Dec 2026"));
-console.log("In-game effect labels, signs, utility display, and evidence panel verified.");
+assert.ok(!html.includes('id="dataQuality"'));
+console.log("In-game effect labels, signs, utility display verified; Data Quality panel absent.");

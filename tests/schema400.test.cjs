@@ -236,8 +236,8 @@ assert.equal(ctx.selectedDetailBuff(by[1139],10),"−25%");
 assert.equal(ctx.detailBuffEffects(by[1113],15).map(e=>e.label).join("|"),"Damage to Karaku Warriors|Crystal Income");
 assert.equal(ctx.selectedDetailBuff(by[1133],1),"Unlocked");
 assert.equal(ctx.selectedDetailBuff(by[1133],0),"Locked");
-assert.ok(html.includes('id="dataQuality"')&&html.includes("Patch 1.1.15"));
-console.log("In-game effect labels, signs, utility display, and evidence panel verified.");
+assert.ok(!html.includes('id="dataQuality"'));
+console.log("In-game effect labels, signs, utility display verified; Data Quality panel absent.");
 
 // Schema 400 patch-specific prerequisite and utility changes.
 const cultural=by[1118];assert.deepEqual(cultural.rows[7].pr,[[1114,7]]);assert.deepEqual(cultural.rows[9].pr,[[1107,11],[1108,11],[1109,11],[1110,11]]);assert.equal(cultural.rows[9].relation,1);assert.deepEqual(cultural.rows[11].pr,[[1101,10]]);assert.deepEqual(cultural.rows[14].pr,[[1111,15]]);assert.equal(by[1132].rows[0].buff,7);assert.equal(by[1133].rows[0].buff,8);assert.equal(ctx.selectedDetailBuff(by[1132],1),"7");assert.deepEqual([...buildingData.mine.map(r=>[43,r.level,r.crystals,r.seconds]),...buildingData.center.map(r=>[44,r.level,r.crystals,r.seconds])],audit.buildingRows);
